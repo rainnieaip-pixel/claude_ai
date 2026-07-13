@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Underwriter Offline AI</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-title">
+    <h1>Super Underwriter Offline AI</h1>
+    <p class="subtitle">China Banking Credit Risk Analysis Platform</p>
+  </div>
+  <div class="header-status">
+    <span class="badge badge-offline">Offline &middot; No Internet &middot; No Cloud AI</span>
+    <span id="caseStatusBadge" class="badge badge-empty">Empty Case</span>
+  </div>
+</header>
+
+<nav class="stepper" id="stepper">
+  <button class="step-btn active" data-step="upload">Upload</button>
+  <button class="step-btn" data-step="step01" disabled>01 Data Extraction</button>
+  <button class="step-btn" data-step="step02" disabled>02 Historical</button>
+  <button class="step-btn" data-step="step03" disabled>03 Company</button>
+  <button class="step-btn" data-step="step04" disabled>04 Financial</button>
+  <button class="step-btn" data-step="step05" disabled>05 Risk</button>
+  <button class="step-btn" data-step="step06" disabled>06 Challenge</button>
+  <button class="step-btn" data-step="step07" disabled>07 Recommendation</button>
+  <button class="step-btn" data-step="step08" disabled>08 Audit &amp; Export</button>
+</nav>
+
+<main id="mainArea">
+
+  <section class="panel active" data-panel="upload">
+    <h2>Upload Documents</h2>
+    <p class="hint">Select files or drag them into the area below. Supported: plain text, HTML, CSV, JSON, PDF (with local PDF.js), images (with local Tesseract OCR). Unsupported formats can be entered manually.</p>
+
+    <div id="dropZone" class="drop-zone">
+      <p>Drag &amp; drop files here, or</p>
+      <label class="file-input-label">
+        Upload file / HTML
+        <input type="file" id="fileInput" multiple hidden>
+      </label>
+    </div>
+
+    <table class="file-table" id="fileTable">
+      <thead>
+        <tr><th>File</th><th>Type</th><th>Size</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody id="fileTableBody"></tbody>
+    </table>
+
+    <div class="upload-actions">
+      <button id="executeUploadBtn" class="btn btn-primary" disabled>Execute Upload Data</button>
+      <span id="uploadProgress" class="progress-text"></span>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="step01">
+    <h2>Step 01: Data Extraction</h2>
+    <div id="step01Content"></div>
+  </section>
+
+  <section class="panel" data-panel="step02">
+    <h2>Step 02: Historical Data Load</h2>
+    <div id="step02Content"></div>
+  </section>
+
+  <section class="panel" data-panel="step03">
+    <h2>Step 03: AI Company Introduction</h2>
+    <div id="step03Content"></div>
+  </section>
+
+  <section class="panel" data-panel="step04">
+    <h2>Step 04: AI Financial Summary</h2>
+    <div id="step04Content"></div>
+  </section>
+
+  <section class="panel" data-panel="step05">
+    <h2>Step 05: AI Risk Analysis</h2>
+    <div id="step05Content"></div>
+  </section>
+
+  <section class="panel" data-panel="step06">
+    <h2>Step 06: AI Challenge</h2>
+    <div id="step06Content"></div>
+  </section>
+
+  <section class="panel" data-panel="step07">
+    <h2>Step 07: AI Recommendation</h2>
+    <div id="step07Content"></div>
+  </section>
+
+  <section class="panel" data-panel="step08">
+    <h2>Step 08: Audit and Export</h2>
+    <div id="step08Content"></div>
+  </section>
+
+  <section class="panel print-report" id="printReport"></section>
+
+</main>
+
+<footer class="app-footer">
+  <p>All processing occurs locally in this browser session. No data leaves this machine. Uploaded documents and analysis disappear when the browser session is closed or cleared.</p>
+</footer>
+
+<!-- Optional local libraries: place vendor files here to enable PDF text extraction and image OCR.
+     Missing files are silently ignored and the app falls back to manual entry. -->
+<script src="lib/pdfjs/pdf.min.js" onerror="console.warn('PDF.js not found locally - PDF extraction will use manual fallback')"></script>
+<script src="lib/tesseract/tesseract.min.js" onerror="console.warn('Tesseract.js not found locally - OCR will use manual fallback')"></script>
+
+<script src="js/audit.js"></script>
+<script src="js/extraction.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
